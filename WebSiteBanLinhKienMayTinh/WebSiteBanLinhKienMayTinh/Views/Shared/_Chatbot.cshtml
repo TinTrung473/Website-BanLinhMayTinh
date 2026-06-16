@@ -1,0 +1,32 @@
+<div id="chatbot-widget">
+    <button type="button" id="chatbot-toggle" class="chatbot-toggle" title="Tư vấn mua hàng AI">
+        <i class="bi bi-robot"></i>
+        <span class="chatbot-badge">RAG</span>
+    </button>
+
+    <div id="chatbot-panel" class="chatbot-panel d-none">
+        <div class="chatbot-header">
+            <div>
+                <strong><i class="bi bi-cpu me-1"></i>LinhKienPC AI</strong>
+                <div class="small opacity-75">Tư vấn RAG - Retrieval Augmented Generation</div>
+            </div>
+            <div class="d-flex gap-1">
+                <button type="button" id="chatbot-clear" class="btn btn-sm btn-light btn-icon" title="Xóa hội thoại"><i class="bi bi-trash3"></i></button>
+                <button type="button" id="chatbot-close" class="btn btn-sm btn-light btn-icon" title="Đóng"><i class="bi bi-x-lg"></i></button>
+            </div>
+        </div>
+
+        <div id="chatbot-messages" class="chatbot-messages"></div>
+
+        <div class="chatbot-suggestions">
+            <button type="button" class="suggest-chip" data-msg="Tư vấn CPU gaming tầm 5 triệu">CPU gaming 5tr</button>
+            <button type="button" class="suggest-chip" data-msg="Gợi ý VGA RTX chơi game 1080p">VGA RTX 1080p</button>
+            <button type="button" class="suggest-chip" data-msg="Build PC văn phòng giá rẻ">PC văn phòng</button>
+        </div>
+
+        <form id="chatbot-form" class="chatbot-form">
+            <input type="text" id="chatbot-input" class="form-control" placeholder="Hỏi về linh kiện, giá, cấu hình..." autocomplete="off" maxlength="500" />
+            <button type="submit" class="btn btn-primary" id="chatbot-send"><i class="bi bi-send-fill"></i></button>
+        </form>
+    </div>
+</div>

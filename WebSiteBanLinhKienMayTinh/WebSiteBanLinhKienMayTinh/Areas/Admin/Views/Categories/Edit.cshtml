@@ -1,0 +1,13 @@
+@model AdminCategoryFormViewModel
+
+<div class="card admin-table-card" style="max-width:520px">
+    <div class="card-body p-4">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="MaCategory" />
+            <div class="mb-3"><label asp-for="TenCategory" class="form-label fw-medium"></label><input asp-for="TenCategory" class="form-control" /></div>
+            <div class="mb-4"><label asp-for="MoTa" class="form-label fw-medium"></label><textarea asp-for="MoTa" class="form-control" rows="3"></textarea></div>
+            <button type="submit" class="btn btn-primary">Cập nhật</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+        </form>
+    </div>
+</div>

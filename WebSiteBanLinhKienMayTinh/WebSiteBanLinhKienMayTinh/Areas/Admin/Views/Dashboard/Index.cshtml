@@ -1,0 +1,111 @@
+@model DashboardViewModel
+
+<div id="adminCharts" class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="card admin-kpi p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="kpi-icon" style="background:#eff6ff;color:#2563eb"><i class="bi bi-cash-stack"></i></div>
+                <div>
+                    <div class="text-muted small">Doanh thu hôm nay</div>
+                    <div class="fw-bold">@Model.RevenueToday.ToString("N0") đ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card admin-kpi p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="kpi-icon" style="background:#ecfdf5;color:#16a34a"><i class="bi bi-calendar-month"></i></div>
+                <div>
+                    <div class="text-muted small">Doanh thu tháng</div>
+                    <div class="fw-bold">@Model.RevenueMonth.ToString("N0") đ</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card admin-kpi p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="kpi-icon" style="background:#fff7ed;color:#ea580c"><i class="bi bi-hourglass-split"></i></div>
+                <div>
+                    <div class="text-muted small">Đơn chờ xử lý</div>
+                    <div class="fw-bold">@Model.PendingOrders</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="card admin-kpi p-3">
+            <div class="d-flex align-items-center gap-3">
+                <div class="kpi-icon" style="background:#fef2f2;color:#dc2626"><i class="bi bi-exclamation-triangle"></i></div>
+                <div>
+                    <div class="text-muted small">Sắp hết hàng</div>
+                    <div class="fw-bold">@Model.LowStockProducts / @Model.TotalProducts SP</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-8">
+        <div class="card chart-card">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">Doanh thu 30 ngày qua (đơn đã giao)</h6>
+                <div style="height:260px"><canvas id="revenueChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card chart-card">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">Trạng thái đơn hàng</h6>
+                <div style="height:260px"><canvas id="statusChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-6">
+        <div class="card chart-card">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">Top sản phẩm bán chạy</h6>
+                <div style="height:260px"><canvas id="topProductsChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card chart-card">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3">Doanh thu theo danh mục</h6>
+                <div style="height:260px"><canvas id="categoryChart"></canvas></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card admin-table-card">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h6 class="mb-0 fw-bold">Đơn hàng mới nhất</h6>
+        <span class="text-muted small">@Model.TotalCustomers khách · @Model.TotalReviews đánh giá</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Mã</th><th>Khách</th><th>Ngày</th><th>Tổng</th><th>Trạng thái</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var o in Model.RecentOrders)
+            {
+                <tr>
+                    <td>#@o.MaOrder</td>
+                    <td>@o.CustomerName</td>
+                    <td>@o.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td class="fw-semibold">@o.TongTien.ToString("N0") đ</td>
+                    <td><span class="badge @AdminOrderHelper.StatusBadgeClass(o.TrangThai)">@AdminOrderHelper.FormatStatus(o.TrangThai)</span></td>
+                    <td><a asp-area="Admin" asp-controller="Orders" asp-action="Detail" asp-route-id="@o.MaOrder" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

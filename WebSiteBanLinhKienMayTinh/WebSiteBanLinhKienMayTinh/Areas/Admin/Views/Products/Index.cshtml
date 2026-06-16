@@ -1,0 +1,77 @@
+@model List<AdminProductListItem>
+@{
+    var categories = ViewBag.Categories as List<Category> ?? new();
+    var page = (int)(ViewBag.Page ?? 1);
+    var totalPages = (int)(ViewBag.TotalPages ?? 1);
+}
+
+<div class="d-flex flex-wrap gap-2 justify-content-between align-items-center mb-3">
+    <form method="get" class="d-flex flex-wrap gap-2">
+        <input type="text" name="q" value="@ViewBag.Query" class="form-control form-control-sm" placeholder="Tìm sản phẩm..." style="width:200px" />
+        <select name="categoryId" class="form-select form-select-sm" style="width:180px">
+            <option value="">Tất cả danh mục</option>
+            @foreach (var c in categories)
+            {
+                <option value="@c.MaCategory" selected="@(ViewBag.CategoryId as int? == c.MaCategory)">@c.TenCategory</option>
+            }
+        </select>
+        <button class="btn btn-sm btn-primary" type="submit"><i class="bi bi-search"></i></button>
+    </form>
+    <div class="d-flex flex-wrap gap-2">
+        <a asp-action="Create" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i>Thêm</a>
+        <a asp-action="DownloadTemplate" class="btn btn-sm btn-outline-secondary"><i class="bi bi-file-earmark me-1"></i>Mẫu nhập Excel</a>
+    </div>
+</div>
+
+<div class="card admin-table-card mb-3">
+    <div class="card-body py-2 px-3">
+        <form asp-action="Import" method="post" enctype="multipart/form-data" class="d-flex flex-wrap gap-2 align-items-center">
+            @Html.AntiForgeryToken()
+            <label class="small text-muted mb-0">Nhập từ file Excel:</label>
+            <input type="file" name="file" accept=".xlsx,.xls" class="form-control form-control-sm" style="max-width:280px" required />
+            <button type="submit" class="btn btn-sm btn-warning"><i class="bi bi-upload me-1"></i>Nhập dữ liệu</button>
+        </form>
+    </div>
+</div>
+
+<div class="card admin-table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr><th>Ảnh</th><th>Tên</th><th>Danh mục</th><th>Hãng</th><th>Giá</th><th>Tồn kho</th><th>Trạng thái</th><th></th></tr>
+            </thead>
+            <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td><img src="/@p.ImageUrl" class="admin-thumb" alt="" /></td>
+                    <td class="fw-medium">@p.TenProduct</td>
+                    <td>@p.TenCategory</td>
+                    <td>@p.TenBrand</td>
+                    <td>@p.Gia.ToString("N0") đ</td>
+                    <td><span class="badge @(p.SoLuongTon < 10 ? "bg-danger" : "bg-success")">@p.SoLuongTon</span></td>
+                    <td><span class="badge @(p.TrangThai == "Active" ? "bg-primary" : "bg-secondary")">@(p.TrangThai == "Active" ? "Đang bán" : "Ngừng bán")</span></td>
+                    <td class="text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@p.MaProduct" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Ẩn sản phẩm này?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@p.MaProduct" />
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    @if (totalPages > 1)
+    {
+        <div class="card-footer bg-white d-flex justify-content-between align-items-center">
+            <span class="small text-muted">Trang @(page) / @(totalPages) · @ViewBag.Total sản phẩm</span>
+            <div class="btn-group btn-group-sm">
+                @if (page > 1) { <a asp-action="Index" asp-route-page="@(page-1)" asp-route-q="@ViewBag.Query" asp-route-categoryId="@ViewBag.CategoryId" class="btn btn-outline-secondary">Trước</a> }
+                @if (page < totalPages) { <a asp-action="Index" asp-route-page="@(page+1)" asp-route-q="@ViewBag.Query" asp-route-categoryId="@ViewBag.CategoryId" class="btn btn-outline-secondary">Sau</a> }
+            </div>
+        </div>
+    }
+</div>

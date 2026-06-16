@@ -1,0 +1,65 @@
+@model List<WebSiteBanLinhKienMayTinh.Models.OrderSummaryViewModel>
+
+@{
+    ViewData["Title"] = "Đơn hàng của tôi";
+
+    string StatusBadge(string s) => s switch
+    {
+        "ChoThanhToan" => "bg-warning text-dark",
+        "ChoXacNhan" => "bg-info text-dark",
+        "DaGiao" => "bg-success",
+        "DaHuy" => "bg-secondary",
+        _ => "bg-primary"
+    };
+
+    string StatusText(string s) => s switch
+    {
+        "ChoThanhToan" => "Chờ thanh toán",
+        "ChoXacNhan" => "Chờ xác nhận",
+        "DaGiao" => "Đã giao",
+        "DaHuy" => "Đã hủy",
+        _ => s
+    };
+}
+
+<h2 class="fw-bold mb-4"><i class="bi bi-bag me-2 text-primary"></i>Đơn hàng của tôi</h2>
+
+@if (Model.Count == 0)
+{
+    <div class="text-center py-5">
+        <i class="bi bi-inbox fs-1 text-muted"></i>
+        <p class="text-muted mt-2">Bạn chưa có đơn hàng nào.</p>
+        <a asp-controller="Home" asp-action="Products" class="btn btn-primary">Mua sắm ngay</a>
+    </div>
+}
+else
+{
+    @foreach (var o in Model)
+    {
+        <div class="card border-0 shadow-sm mb-3">
+            <div class="card-body">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                    <div>
+                        <strong>Đơn hàng #@o.MaOrder</strong>
+                        <div class="text-muted small">@o.NgayDat.ToString("dd/MM/yyyy HH:mm")</div>
+                    </div>
+                    <span class="badge @StatusBadge(o.TrangThai)">@StatusText(o.TrangThai)</span>
+                </div>
+                <hr class="my-2" />
+                <div class="d-flex flex-wrap justify-content-between align-items-center">
+                    <div class="small text-muted">
+                        @o.SoSanPham sản phẩm · @(o.PhuongThucThanhToan == "QR" ? "Chuyển khoản QR" : "COD")
+                    </div>
+                    <div class="d-flex align-items-center gap-3">
+                        <strong class="price">@o.TongTien.ToString("N0") đ</strong>
+                        <a asp-action="Detail" asp-route-id="@o.MaOrder" class="btn btn-sm btn-outline-primary">Chi tiết</a>
+                        @if (o.TrangThai == "ChoThanhToan")
+                        {
+                            <a asp-controller="Home" asp-action="PaymentQr" asp-route-id="@o.MaOrder" class="btn btn-sm btn-warning">Thanh toán QR</a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}

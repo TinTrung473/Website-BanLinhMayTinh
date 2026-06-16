@@ -1,0 +1,219 @@
+﻿@model WebSiteBanLinhKienMayTinh.Models.HomeIndexViewModel
+
+@{
+    ViewData["Title"] = "Trang chủ - Linh Kiện Máy Tính Chính Hãng";
+    var categoryIcons = new[] { "bi-cpu", "bi-motherboard", "bi-memory", "bi-gpu-card", "bi-device-hdd", "bi-lightning-charge", "bi-pc-display", "bi-display" };
+    var isLoggedIn = ViewBag.IsLoggedIn as bool? ?? false;
+}
+
+<div id="heroCarousel" class="carousel slide hero mb-4" data-bs-ride="carousel">
+    <div class="carousel-indicators">
+        @for (int i = 0; i < Math.Max(Model.Banners.Count, 1); i++)
+        {
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="@i" class="@(i == 0 ? "active" : "")"></button>
+        }
+    </div>
+    <div class="carousel-inner">
+        @for (int i = 0; i < Model.Banners.Count; i++)
+        {
+            var b = Model.Banners[i];
+            <div class="carousel-item @(i == 0 ? "active" : "")">
+                <img src="/@b.DuongDan" class="d-block w-100" alt="@b.TieuDe">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2>@b.TieuDe</h2>
+                    <p class="mb-3 opacity-75">@b.MoTa</p>
+                    <a href="@(b.Link ?? Url.Action("Products", "Home")!)" class="btn btn-primary btn-lg px-4">Mua ngay <i class="bi bi-arrow-right ms-1"></i></a>
+                </div>
+            </div>
+        }
+        @if (Model.Banners.Count == 0)
+        {
+            <div class="carousel-item active">
+                <img src="/img/banner/banner_01.jpg" class="d-block w-100" alt="Banner">
+                <div class="carousel-caption d-none d-md-block">
+                    <h2>Linh Kiện Máy Tính Chính Hãng</h2>
+                    <p class="mb-3 opacity-75">Giá tốt nhất - Giao nhanh - Bảo hành uy tín</p>
+                    <a asp-action="Products" class="btn btn-primary btn-lg">Khám phá ngay</a>
+                </div>
+            </div>
+        }
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+</div>
+
+<div class="stats-bar mb-5">
+    <div class="row g-0">
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <div class="stat-icon" style="background:#eff6ff;color:var(--primary)"><i class="bi bi-box-seam"></i></div>
+                <div class="stat-value">500+</div>
+                <div class="stat-label">Sản phẩm</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <div class="stat-icon" style="background:#ecfdf5;color:var(--success)"><i class="bi bi-people"></i></div>
+                <div class="stat-value">10K+</div>
+                <div class="stat-label">Khách hàng</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <div class="stat-icon" style="background:#fff7ed;color:var(--accent)"><i class="bi bi-truck"></i></div>
+                <div class="stat-value">2h</div>
+                <div class="stat-label">Giao nội thành</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="stat-item">
+                <div class="stat-icon" style="background:#f5f3ff;color:#7c3aed"><i class="bi bi-shield-check"></i></div>
+                <div class="stat-value">36T</div>
+                <div class="stat-label">Bảo hành tối đa</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="mb-5">
+    <div class="section-header">
+        <h3 class="section-title">Danh mục sản phẩm</h3>
+        <a asp-action="Products" class="section-link">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+    </div>
+    <div class="row g-3">
+        @{ int idx = 0; }
+        @foreach (var cat in Model.Categories.Take(8))
+        {
+            var icon = categoryIcons[idx % categoryIcons.Length];
+            <div class="col-6 col-md-3 col-lg-2">
+                <a asp-action="Products" asp-route-categoryId="@cat.MaCategory" class="category-chip">
+                    <span class="chip-icon"><i class="bi @icon"></i></span>
+                    @cat.TenCategory
+                </a>
+            </div>
+            idx++;
+        }
+    </div>
+</section>
+
+<section id="products" class="mb-5">
+    <div class="section-header">
+        <h3 class="section-title">Sản phẩm nổi bật</h3>
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-primary bg-opacity-10 text-primary px-3 py-2 rounded-pill fw-semibold">@Model.FeaturedProducts.Count sản phẩm</span>
+            <a asp-action="Products" class="section-link">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var p in Model.FeaturedProducts)
+        {
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="card product-card h-100 shadow-sm">
+                    <a asp-action="Product" asp-route-id="@p.MaProduct" class="text-decoration-none text-dark">
+                        <div class="card-img-wrap">
+                            <img src="/@p.ImageUrl" class="card-img-top" alt="@p.TenProduct" />
+                        </div>
+                    </a>
+                    <div class="card-body d-flex flex-column">
+                        <a asp-action="Product" asp-route-id="@p.MaProduct" class="text-decoration-none text-dark">
+                            <h6 class="card-title text-truncate" title="@p.TenProduct">@p.TenProduct</h6>
+                        </a>
+                        @if (p.SoDanhGia > 0)
+                        {
+                            <div class="mb-1">
+                                <partial name="_StarRating" model="(p.DiemTrungBinh, 12)" />
+                                <span class="text-muted" style="font-size:0.72rem">(@p.SoDanhGia)</span>
+                            </div>
+                        }
+                        <div class="product-desc mb-2">@(p.MoTa?.Length > 60 ? p.MoTa.Substring(0, 60) + "..." : p.MoTa)</div>
+                        <div class="mt-auto">
+                            <div class="price">@p.Gia.ToString("N0")<span class="currency"> đ</span></div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="badge stock-badge @(p.SoLuongTon > 0 ? "bg-success bg-opacity-10 text-success" : "bg-secondary bg-opacity-10 text-secondary")">
+                                    Còn @p.SoLuongTon
+                                </span>
+                                @if (isLoggedIn && p.SoLuongTon > 0)
+                                {
+                                    <form asp-action="AddToCart" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@p.MaProduct" />
+                                        <input type="hidden" name="quantity" value="1" />
+                                        <button type="submit" class="btn btn-sm btn-primary btn-add-cart">
+                                            <i class="bi bi-cart-plus"></i> Thêm
+                                        </button>
+                                    </form>
+                                }
+                                else if (!isLoggedIn)
+                                {
+                                    <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Index", "Home")" class="btn btn-sm btn-outline-primary btn-add-cart" title="Đăng nhập để thêm giỏ">
+                                        <i class="bi bi-box-arrow-in-right"></i> Đăng nhập
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+
+    @if (Model.FeaturedProducts.Count == 0)
+    {
+        <div class="alert alert-info border-0 shadow-sm mt-3">
+            <i class="bi bi-info-circle me-2"></i>Không tải được sản phẩm. Vui lòng kiểm tra kết nối DB.
+        </div>
+    }
+</section>
+
+<div class="trust-badges mb-5">
+    <div class="trust-badge"><i class="bi bi-shield-lock"></i> Thanh toán an toàn</div>
+    <div class="trust-badge"><i class="bi bi-patch-check"></i> Hàng chính hãng 100%</div>
+    <div class="trust-badge"><i class="bi bi-arrow-repeat"></i> Đổi trả 30 ngày</div>
+    <div class="trust-badge"><i class="bi bi-truck"></i> Freeship đơn 1.5 triệu</div>
+</div>
+
+<section class="benefits-section py-5 mb-4">
+    <div class="container position-relative">
+        <h3 class="text-center mb-4 fw-bold">Tại sao chọn LinhKienPC?</h3>
+        <div class="row g-3">
+            <div class="col-md-3">
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon shipping mx-auto"><i class="bi bi-truck"></i></div>
+                    <h6>Giao hàng siêu tốc</h6>
+                    <p>Giao nội thành 2h, toàn quốc 1-3 ngày</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon authentic mx-auto"><i class="bi bi-patch-check"></i></div>
+                    <h6>Hàng chính hãng</h6>
+                    <p>Đầy đủ CO, CQ, bảo hành chính hãng</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon price mx-auto"><i class="bi bi-tag"></i></div>
+                    <h6>Giá tốt nhất</h6>
+                    <p>Cam kết giá rẻ, có giá sỉ đại lý</p>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="benefit-card text-center">
+                    <div class="benefit-icon warranty mx-auto"><i class="bi bi-headset"></i></div>
+                    <h6>Hỗ trợ 24/7</h6>
+                    <p>Tư vấn kỹ thuật, đổi trả 30 ngày</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="text-center py-3">
+    <a asp-controller="Home" asp-action="Cart" class="btn btn-outline-primary btn-lg px-5">
+        <i class="bi bi-cart3 me-2"></i>Xem giỏ hàng
+    </a>
+</div>

@@ -1,0 +1,64 @@
+@model WebSiteBanLinhKienMayTinh.Models.OrderDetailViewModel
+
+@{
+    ViewData["Title"] = $"Đơn hàng #{Model.MaOrder}";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0"><i class="bi bi-receipt me-2 text-primary"></i>Đơn hàng #@Model.MaOrder</h2>
+    <a asp-action="MyOrders" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left"></i> Quay lại</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Sản phẩm</h5>
+                @foreach (var item in Model.Items)
+                {
+                    <div class="d-flex gap-3 mb-3 pb-3 border-bottom">
+                        <img src="/@item.ImageUrl" alt="@item.TenProduct" style="width:60px;height:60px;object-fit:contain;border-radius:8px;background:#f8fafc;" />
+                        <div class="flex-grow-1">
+                            <div class="fw-medium">@item.TenProduct</div>
+                            <div class="text-muted small">@item.DonGia.ToString("N0") đ x @item.SoLuong</div>
+                        </div>
+                        <strong>@item.ThanhTien.ToString("N0") đ</strong>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body">
+                <h5 class="fw-bold mb-3">Thông tin đơn</h5>
+                <p class="small mb-1"><span class="text-muted">Ngày đặt:</span> @Model.NgayDat.ToString("dd/MM/yyyy HH:mm")</p>
+                <p class="small mb-1"><span class="text-muted">Trạng thái:</span> <span class="badge bg-primary bg-opacity-10 text-primary">@Model.TrangThaiDisplay</span></p>
+                <p class="small mb-1"><span class="text-muted">Thanh toán:</span> @(Model.PhuongThucThanhToan == "QR" ? "Chuyển khoản QR" : "COD")</p>
+                @if (!string.IsNullOrEmpty(Model.MaGiaoDich))
+                {
+                    <p class="small mb-1"><span class="text-muted">Mã CK:</span> @Model.MaGiaoDich</p>
+                }
+                <hr />
+                <p class="small mb-1"><span class="text-muted">Giao đến:</span> @Model.DiaChiGiao</p>
+                <p class="small mb-1"><span class="text-muted">SĐT:</span> @Model.SoDienThoai</p>
+                @if (!string.IsNullOrEmpty(Model.GhiChu))
+                {
+                    <p class="small mb-1"><span class="text-muted">Ghi chú:</span> @Model.GhiChu</p>
+                }
+                <hr />
+                <div class="d-flex justify-content-between fs-5 fw-bold">
+                    <span>Tổng cộng</span>
+                    <span class="price">@Model.TongTien.ToString("N0") đ</span>
+                </div>
+                @if (Model.TrangThai == "ChoThanhToan")
+                {
+                    <a asp-controller="Home" asp-action="PaymentQr" asp-route-id="@Model.MaOrder" class="btn btn-warning w-100 mt-3">
+                        <i class="bi bi-qr-code me-1"></i>Thanh toán QR
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+</div>

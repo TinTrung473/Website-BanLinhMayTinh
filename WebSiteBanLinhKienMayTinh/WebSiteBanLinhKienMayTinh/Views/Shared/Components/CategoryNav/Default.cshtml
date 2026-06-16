@@ -1,0 +1,20 @@
+@model List<WebSiteBanLinhKienMayTinh.Models.Category>
+
+@{
+    var icons = new[] { "bi-cpu", "bi-motherboard", "bi-memory", "bi-gpu-card", "bi-device-hdd", "bi-lightning-charge", "bi-pc-display", "bi-display", "bi-keyboard", "bi-mouse" };
+}
+
+@for (int i = 0; i < Model.Count; i++)
+{
+    var cat = Model[i];
+    var icon = icons[i % icons.Length];
+    <li>
+        <a class="dropdown-item" asp-controller="Home" asp-action="Products" asp-route-categoryId="@cat.MaCategory">
+            <i class="bi @icon me-2 text-primary"></i>@cat.TenCategory
+        </a>
+    </li>
+}
+<li><hr class="dropdown-divider"></li>
+<li>
+    <a class="dropdown-item" asp-controller="Home" asp-action="Products">Xem tất cả</a>
+</li>

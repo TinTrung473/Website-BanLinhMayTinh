@@ -1,0 +1,38 @@
+@model List<AdminOrderListItem>
+
+<div class="d-flex flex-wrap gap-2 justify-content-between mb-3">
+    <form method="get" class="d-flex flex-wrap gap-2">
+        <input type="text" name="q" value="@ViewBag.Query" class="form-control form-control-sm" placeholder="Mã đơn, tên, email..." style="width:220px" />
+        <select name="status" class="form-select form-select-sm" style="width:160px">
+            <option value="">Tất cả trạng thái</option>
+            <option value="ChoThanhToan" selected="@(ViewBag.Status == "ChoThanhToan")">Chờ thanh toán</option>
+            <option value="ChoXacNhan" selected="@(ViewBag.Status == "ChoXacNhan")">Chờ xác nhận</option>
+            <option value="DaGiao" selected="@(ViewBag.Status == "DaGiao")">Đã giao</option>
+            <option value="DaHuy" selected="@(ViewBag.Status == "DaHuy")">Đã hủy</option>
+        </select>
+        <button class="btn btn-sm btn-primary" type="submit">Lọc</button>
+    </form>
+</div>
+
+<div class="card admin-table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Mã</th><th>Khách hàng</th><th>Ngày đặt</th><th>Tổng tiền</th><th>Trạng thái</th><th>Thanh toán</th><th>Sản phẩm</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td class="fw-semibold">#@o.MaOrder</td>
+                    <td><div>@o.CustomerName</div><div class="small text-muted">@o.CustomerEmail</div></td>
+                    <td>@o.NgayDat.ToString("dd/MM/yyyy HH:mm")</td>
+                    <td>@o.TongTien.ToString("N0") đ</td>
+                    <td><span class="badge @AdminOrderHelper.StatusBadgeClass(o.TrangThai)">@AdminOrderHelper.FormatStatus(o.TrangThai)</span></td>
+                    <td>@(o.PhuongThucThanhToan == "QR" ? "Chuyển khoản QR" : "Thanh toán khi nhận")</td>
+                    <td>@o.SoSanPham</td>
+                    <td><a asp-action="Detail" asp-route-id="@o.MaOrder" class="btn btn-sm btn-outline-primary">Chi tiết</a></td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

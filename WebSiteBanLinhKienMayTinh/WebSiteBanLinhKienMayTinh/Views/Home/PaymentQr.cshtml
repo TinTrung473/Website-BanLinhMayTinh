@@ -1,0 +1,48 @@
+@model WebSiteBanLinhKienMayTinh.Models.PaymentQrViewModel
+
+@{
+    ViewData["Title"] = "Thanh toán QR";
+}
+
+<div class="row justify-content-center py-3">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-lg qr-payment-card">
+            <div class="card-body p-4 p-md-5 text-center">
+                <div class="qr-header mb-4">
+                    <i class="bi bi-qr-code-scan fs-1 text-primary"></i>
+                    <h3 class="fw-bold mt-2">Quét mã QR để thanh toán</h3>
+                    <p class="text-muted mb-0">Đơn hàng #@Model.MaOrder</p>
+                </div>
+
+                <div class="qr-image-wrap mb-4">
+                    <img src="@Model.QrImageUrl" alt="Mã QR thanh toán" class="qr-image" />
+                </div>
+
+                <div class="amount-display mb-4">
+                    <div class="text-muted small">Số tiền cần thanh toán</div>
+                    <div class="fs-2 fw-bold price">@Model.TongTien.ToString("N0") đ</div>
+                </div>
+
+                <div class="bank-info text-start mb-4">
+                    <div class="bank-info-row"><span>Ngân hàng</span><strong>@Model.BankName</strong></div>
+                    <div class="bank-info-row"><span>Số tài khoản</span><strong>@Model.AccountNo</strong></div>
+                    <div class="bank-info-row"><span>Chủ tài khoản</span><strong>@Model.AccountName</strong></div>
+                    <div class="bank-info-row"><span>Nội dung CK</span><strong class="text-primary">@Model.NoiDungChuyenKhoan</strong></div>
+                </div>
+
+                <div class="alert alert-warning border-0 small text-start">
+                    <i class="bi bi-info-circle me-1"></i>
+                    Vui lòng chuyển khoản <strong>đúng số tiền</strong> và <strong>đúng nội dung</strong> để đơn hàng được xác nhận nhanh.
+                </div>
+
+                <form asp-action="ConfirmPayment" method="post">
+                    <input type="hidden" name="id" value="@Model.MaOrder" />
+                    <button type="submit" class="btn btn-success btn-lg w-100 mb-2">
+                        <i class="bi bi-check2-circle me-2"></i>Tôi đã chuyển khoản
+                    </button>
+                </form>
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary w-100">Về trang chủ</a>
+            </div>
+        </div>
+    </div>
+</div>

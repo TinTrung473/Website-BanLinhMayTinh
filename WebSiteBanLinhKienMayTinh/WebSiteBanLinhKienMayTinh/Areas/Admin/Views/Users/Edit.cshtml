@@ -1,0 +1,22 @@
+@model AdminUserFormViewModel
+
+<div class="card admin-table-card" style="max-width:520px">
+    <div class="card-body p-4">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="MaUser" />
+            <div class="mb-3"><label asp-for="HoTen" class="form-label fw-medium"></label><input asp-for="HoTen" class="form-control" /></div>
+            <div class="mb-3"><label asp-for="Email" class="form-label fw-medium"></label><input asp-for="Email" class="form-control" /></div>
+            <div class="mb-3"><label asp-for="SoDienThoai" class="form-label fw-medium"></label><input asp-for="SoDienThoai" class="form-control" /></div>
+            <div class="mb-3"><label asp-for="DiaChi" class="form-label fw-medium"></label><textarea asp-for="DiaChi" class="form-control" rows="2"></textarea></div>
+            <div class="mb-4">
+                <label asp-for="VaiTro" class="form-label fw-medium"></label>
+                <select asp-for="VaiTro" class="form-select">
+                    <option value="Customer">Khách hàng</option>
+                    <option value="Admin">Quản trị viên</option>
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary">Cập nhật</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+        </form>
+    </div>
+</div>

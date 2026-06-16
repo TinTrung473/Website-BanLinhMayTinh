@@ -1,0 +1,30 @@
+@model List<AdminReviewListItem>
+
+<div class="card admin-table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>SP</th><th>Khách</th><th>Sao</th><th>Nội dung</th><th>Ngày</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var r in Model)
+            {
+                <tr>
+                    <td class="small fw-medium">@r.TenProduct</td>
+                    <td>@r.TenNguoiDanhGia</td>
+                    <td>
+                        @for (int i = 0; i < r.DiemDanhGia; i++) { <i class="bi bi-star-fill text-warning"></i> }
+                    </td>
+                    <td class="small" style="max-width:320px">@r.NoiDung</td>
+                    <td class="small">@r.NgayDanhGia.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <form asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Xóa đánh giá?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@r.MaReview" />
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

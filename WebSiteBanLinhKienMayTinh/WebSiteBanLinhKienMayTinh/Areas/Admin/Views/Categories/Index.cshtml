@@ -1,0 +1,29 @@
+@model List<Category>
+
+<div class="mb-3"><a asp-action="Create" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i>Thêm danh mục</a></div>
+
+<div class="card admin-table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>ID</th><th>Tên</th><th>Mô tả</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@c.MaCategory</td>
+                    <td class="fw-medium">@c.TenCategory</td>
+                    <td class="text-muted small">@c.MoTa</td>
+                    <td class="text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@c.MaCategory" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Xóa danh mục?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@c.MaCategory" />
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

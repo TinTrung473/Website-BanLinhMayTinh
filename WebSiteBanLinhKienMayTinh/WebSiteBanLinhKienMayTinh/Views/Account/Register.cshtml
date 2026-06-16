@@ -1,0 +1,98 @@
+@model WebSiteBanLinhKienMayTinh.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Đăng ký tài khoản";
+}
+
+<div class="auth-wrapper">
+    <div class="auth-split" style="max-width:960px">
+        <div class="auth-panel">
+            <div class="panel-icon"><i class="bi bi-person-plus"></i></div>
+            <h2>Tham gia LinhKienPC</h2>
+            <p>Tạo tài khoản miễn phí để mua sắm linh kiện máy tính dễ dàng, nhanh chóng và an toàn.</p>
+            <ul class="panel-features">
+                <li><i class="bi bi-check-circle-fill"></i> Đăng ký miễn phí, chỉ 1 phút</li>
+                <li><i class="bi bi-check-circle-fill"></i> Tích điểm mỗi đơn hàng</li>
+                <li><i class="bi bi-check-circle-fill"></i> Bảo mật thông tin cá nhân</li>
+            </ul>
+        </div>
+
+        <div class="auth-form-side">
+            <h3>Đăng ký</h3>
+            <p class="text-muted small mb-4">Điền thông tin để tạo tài khoản mới</p>
+
+            <form asp-action="Register" method="post">
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small border-0" role="alert"></div>
+
+                <div class="mb-3">
+                    <label asp-for="HoTen" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-person"></i></span>
+                        <input asp-for="HoTen" class="form-control" placeholder="Nguyễn Văn A" />
+                    </div>
+                    <span asp-validation-for="HoTen" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope"></i></span>
+                        <input asp-for="Email" class="form-control" placeholder="email@example.com" />
+                    </div>
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="MatKhau" class="form-label"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-lock"></i></span>
+                            <input asp-for="MatKhau" class="form-control" placeholder="Tối thiểu 6 ký tự" />
+                        </div>
+                        <span asp-validation-for="MatKhau" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="XacNhanMatKhau" class="form-label"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-shield-lock"></i></span>
+                            <input asp-for="XacNhanMatKhau" class="form-control" placeholder="Nhập lại" />
+                        </div>
+                        <span asp-validation-for="XacNhanMatKhau" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="SoDienThoai" class="form-label"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-telephone"></i></span>
+                            <input asp-for="SoDienThoai" class="form-control" placeholder="0901234567" />
+                        </div>
+                        <span asp-validation-for="SoDienThoai" class="text-danger small"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DiaChi" class="form-label"></label>
+                        <div class="input-group">
+                            <span class="input-group-text"><i class="bi bi-geo-alt"></i></span>
+                            <input asp-for="DiaChi" class="form-control" placeholder="Địa chỉ giao hàng" />
+                        </div>
+                        <span asp-validation-for="DiaChi" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-accent w-100 py-2 mt-1">
+                    <i class="bi bi-person-check me-2"></i>Tạo tài khoản
+                </button>
+            </form>
+
+            <div class="text-center mt-4 small">
+                <span class="text-muted">Đã có tài khoản?</span>
+                <a asp-action="Login" class="text-primary fw-bold text-decoration-none ms-1">Đăng nhập</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,79 @@
+@model WebSiteBanLinhKienMayTinh.Models.ProfileViewModel
+
+@{
+    ViewData["Title"] = "Tài khoản của tôi";
+}
+
+<h2 class="fw-bold mb-4"><i class="bi bi-person-circle me-2 text-primary"></i>Tài khoản của tôi</h2>
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">Thông tin cá nhân</h5>
+                <form asp-action="Profile" method="post">
+                    <div class="mb-3">
+                        <label asp-for="HoTen" class="form-label fw-medium"></label>
+                        <input asp-for="HoTen" class="form-control" />
+                        <span asp-validation-for="HoTen" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-medium"></label>
+                        <input asp-for="Email" class="form-control" readonly />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="SoDienThoai" class="form-label fw-medium"></label>
+                        <input asp-for="SoDienThoai" class="form-control" />
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="DiaChi" class="form-label fw-medium"></label>
+                        <textarea asp-for="DiaChi" class="form-control" rows="2"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-check2 me-1"></i>Lưu thay đổi</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h5 class="fw-bold mb-3">Đổi mật khẩu</h5>
+                <form asp-action="ChangePassword" method="post">
+                    <div class="mb-3">
+                        <label asp-for="ChangePassword.MatKhauCu" class="form-label fw-medium"></label>
+                        <input asp-for="ChangePassword.MatKhauCu" class="form-control" />
+                        <span asp-validation-for="ChangePassword.MatKhauCu" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="ChangePassword.MatKhauMoi" class="form-label fw-medium"></label>
+                        <input asp-for="ChangePassword.MatKhauMoi" class="form-control" />
+                        <span asp-validation-for="ChangePassword.MatKhauMoi" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-4">
+                        <label asp-for="ChangePassword.XacNhanMatKhau" class="form-label fw-medium"></label>
+                        <input asp-for="ChangePassword.XacNhanMatKhau" class="form-control" />
+                        <span asp-validation-for="ChangePassword.XacNhanMatKhau" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary w-100">Đổi mật khẩu</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="card border-0 shadow-sm mt-3">
+            <div class="card-body p-4">
+                <h6 class="fw-bold">Liên kết nhanh</h6>
+                <a asp-controller="Order" asp-action="MyOrders" class="btn btn-light w-100 mb-2 text-start">
+                    <i class="bi bi-bag me-2"></i>Đơn hàng của tôi
+                </a>
+                <a asp-controller="Home" asp-action="Cart" class="btn btn-light w-100 text-start">
+                    <i class="bi bi-cart3 me-2"></i>Giỏ hàng
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

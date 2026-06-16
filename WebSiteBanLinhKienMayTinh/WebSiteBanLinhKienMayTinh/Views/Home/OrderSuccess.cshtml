@@ -1,0 +1,46 @@
+@{
+    ViewData["Title"] = "Đặt hàng thành công";
+    var maOrder = ViewBag.MaOrder ?? 0;
+    var total = ViewBag.Total ?? 0m;
+    var phuongThuc = ViewBag.PhuongThuc ?? "COD";
+    var trangThai = ViewBag.TrangThai ?? "ChoXacNhan";
+}
+
+<div class="row justify-content-center py-5">
+    <div class="col-md-7 text-center">
+        <div class="success-icon mb-4">
+            <i class="bi bi-check-circle-fill"></i>
+        </div>
+        <h2 class="fw-bold mb-2">Đặt hàng thành công!</h2>
+        <p class="text-muted mb-4">Cảm ơn bạn đã mua sắm tại LinhKienPC</p>
+
+        <div class="card border-0 shadow-sm text-start mx-auto" style="max-width:420px">
+            <div class="card-body p-4">
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Mã đơn hàng</span>
+                    <strong>#@maOrder</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Tổng tiền</span>
+                    <strong class="price">@(((decimal)total).ToString("N0")) đ</strong>
+                </div>
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Thanh toán</span>
+                    <strong>@(phuongThuc == "QR" ? "Chuyển khoản QR" : "COD - Trả khi nhận hàng")</strong>
+                </div>
+                <div class="d-flex justify-content-between">
+                    <span class="text-muted">Trạng thái</span>
+                    <span class="badge bg-primary bg-opacity-10 text-primary">@trangThai</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2 justify-content-center flex-wrap">
+            <a asp-controller="Order" asp-action="Detail" asp-route-id="@maOrder" class="btn btn-primary px-4">
+                <i class="bi bi-bag-check me-1"></i>Xem đơn hàng
+            </a>
+            <a asp-controller="Order" asp-action="MyOrders" class="btn btn-outline-primary px-4">Đơn hàng của tôi</a>
+            <a asp-controller="Home" asp-action="Products" class="btn btn-outline-secondary px-4">Tiếp tục mua sắm</a>
+        </div>
+    </div>
+</div>

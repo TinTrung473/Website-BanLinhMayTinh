@@ -1,0 +1,15 @@
+@model AdminBannerFormViewModel
+
+<div class="card admin-table-card" style="max-width:560px">
+    <div class="card-body p-4">
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div class="mb-3"><label asp-for="ImageFile" class="form-label fw-medium">Ảnh banner *</label><input asp-for="ImageFile" class="form-control" type="file" accept="image/*" /></div>
+            <div class="mb-3"><label asp-for="TieuDe" class="form-label fw-medium"></label><input asp-for="TieuDe" class="form-control" /></div>
+            <div class="mb-3"><label asp-for="MoTa" class="form-label fw-medium"></label><textarea asp-for="MoTa" class="form-control" rows="2"></textarea></div>
+            <div class="mb-3"><label asp-for="Link" class="form-label fw-medium"></label><input asp-for="Link" class="form-control" placeholder="/Home/Products" /></div>
+            <div class="mb-4"><label asp-for="ThuTu" class="form-label fw-medium">Thứ tự</label><input asp-for="ThuTu" class="form-control" type="number" /></div>
+            <button type="submit" class="btn btn-primary">Lưu</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+        </form>
+    </div>
+</div>

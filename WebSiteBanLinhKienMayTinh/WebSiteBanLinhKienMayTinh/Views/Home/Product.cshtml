@@ -1,0 +1,118 @@
+@model WebSiteBanLinhKienMayTinh.Models.ProductDetailViewModel
+
+@{
+    ViewData["Title"] = Model.Product.TenProduct;
+    var p = Model.Product;
+}
+
+<div class="row g-4 mb-5">
+    <div class="col-md-5">
+        <div class="product-detail-image card border-0 shadow-sm p-3">
+            <img src="/@p.ImageUrl" alt="@p.TenProduct" class="img-fluid" />
+        </div>
+    </div>
+    <div class="col-md-7">
+        <h2 class="fw-bold mb-2">@p.TenProduct</h2>
+
+        <div class="d-flex align-items-center gap-2 mb-3">
+            <partial name="_StarRating" model="(Model.DiemTrungBinh, 18)" />
+            <span class="text-muted small ms-2">@Model.DiemTrungBinh.ToString("0.0") (@Model.SoDanhGia đánh giá)</span>
+        </div>
+
+        <div class="price fs-2 mb-3">@p.Gia.ToString("N0")<span class="currency"> đ</span></div>
+        <p class="text-muted">@p.MoTa</p>
+
+        <div class="mb-3">
+            <span class="badge stock-badge @(p.SoLuongTon > 0 ? "bg-success bg-opacity-10 text-success" : "bg-secondary bg-opacity-10 text-secondary")">
+                @(p.SoLuongTon > 0 ? $"Còn {p.SoLuongTon} sản phẩm" : "Hết hàng")
+            </span>
+        </div>
+
+        @if (p.SoLuongTon > 0)
+        {
+            @if (Model.IsLoggedIn)
+            {
+                <form asp-action="AddToCart" method="post" class="d-inline">
+                    <input type="hidden" name="id" value="@p.MaProduct" />
+                    <input type="hidden" name="quantity" value="1" />
+                    <button type="submit" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-cart-plus me-2"></i>Thêm vào giỏ hàng
+                    </button>
+                </form>
+            }
+            else
+            {
+                <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Product", "Home", new { id = p.MaProduct })" class="btn btn-primary btn-lg px-4">
+                    <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập để mua
+                </a>
+            }
+        }
+    </div>
+</div>
+
+<section class="reviews-section mb-5">
+    <h4 class="section-title fw-bold mb-4">Đánh giá &amp; Bình luận</h4>
+
+    @if (Model.IsLoggedIn)
+    {
+        <div class="card border-0 shadow-sm mb-4 review-form-card">
+            <div class="card-body p-4">
+                <h6 class="fw-bold mb-3"><i class="bi bi-pencil-square me-2 text-primary"></i>Viết đánh giá của bạn</h6>
+                <form asp-controller="Home" asp-action="AddReview" method="post">
+                    <input type="hidden" name="NewReview.MaProduct" value="@p.MaProduct" />
+                    <div class="mb-3">
+                        <label class="form-label fw-medium">Chọn số sao <span class="text-danger">*</span></label>
+                        <div class="rate-stars">
+                            @for (int s = 5; s >= 1; s--)
+                            {
+                                <input type="radio" name="NewReview.DiemDanhGia" value="@s" id="rate-star@s" required />
+                                <label for="rate-star@s" title="@s sao"><i class="bi bi-star-fill"></i></label>
+                            }
+                        </div>
+                        <span asp-validation-for="NewReview.DiemDanhGia" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="NewReview.NoiDung" class="form-label fw-medium"></label>
+                        <textarea asp-for="NewReview.NoiDung" class="form-control" rows="3" placeholder="Chia sẻ trải nghiệm của bạn về sản phẩm..."></textarea>
+                        <span asp-validation-for="NewReview.NoiDung" class="text-danger small"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-send me-1"></i>Gửi đánh giá</button>
+                </form>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-light border shadow-sm">
+            <a asp-controller="Account" asp-action="Login" asp-route-returnUrl="@Url.Action("Product", "Home", new { id = p.MaProduct })">Đăng nhập</a>
+            để viết đánh giá và bình luận.
+        </div>
+    }
+
+    @if (Model.Reviews.Count == 0)
+    {
+        <p class="text-muted">Chưa có đánh giá nào. Hãy là người đầu tiên!</p>
+    }
+    else
+    {
+        @foreach (var r in Model.Reviews)
+        {
+            <div class="review-item card border-0 shadow-sm mb-3">
+                <div class="card-body p-3">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <strong>@r.TenNguoiDanhGia</strong>
+                            <div><partial name="_StarRating" model="((double)r.DiemDanhGia, 14)" /></div>
+                        </div>
+                        <small class="text-muted">@r.NgayDanhGia.ToString("dd/MM/yyyy HH:mm")</small>
+                    </div>
+                    <p class="mb-0 mt-2">@r.NoiDung</p>
+                </div>
+            </div>
+        }
+    }
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

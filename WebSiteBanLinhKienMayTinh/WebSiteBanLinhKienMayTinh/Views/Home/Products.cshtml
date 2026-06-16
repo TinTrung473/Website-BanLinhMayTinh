@@ -1,0 +1,121 @@
+@model WebSiteBanLinhKienMayTinh.Models.ProductListViewModel
+
+@{
+    ViewData["Title"] = ViewData["Title"] ?? "Sản phẩm";
+    var isLoggedIn = ViewBag.IsLoggedIn as bool? ?? false;
+}
+
+<div class="row g-4">
+    <div class="col-lg-3">
+        <div class="card border-0 shadow-sm sticky-top" style="top:80px;">
+            <div class="card-body">
+                <h6 class="fw-bold mb-3"><i class="bi bi-funnel me-2"></i>Danh mục</h6>
+                <div class="list-group list-group-flush">
+                    <a asp-action="Products" asp-route-q="@Model.Query" asp-route-sort="@Model.Sort"
+                       class="list-group-item list-group-item-action border-0 @(!Model.CategoryId.HasValue ? "active" : "")">
+                        Tất cả sản phẩm
+                    </a>
+                    @foreach (var cat in Model.Categories)
+                    {
+                        <a asp-action="Products" asp-route-categoryId="@cat.MaCategory" asp-route-q="@Model.Query" asp-route-sort="@Model.Sort"
+                           class="list-group-item list-group-item-action border-0 @(Model.CategoryId == cat.MaCategory ? "active" : "")">
+                            @cat.TenCategory
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-9">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <div>
+                <h3 class="section-title fw-bold mb-1">@ViewData["Title"]</h3>
+                <span class="text-muted small">@Model.TotalCount sản phẩm</span>
+            </div>
+            <form method="get" class="d-flex gap-2 align-items-center">
+                <input type="hidden" name="q" value="@Model.Query" />
+                <input type="hidden" name="categoryId" value="@Model.CategoryId" />
+                <select name="sort" class="form-select form-select-sm" style="width:auto;" onchange="this.form.submit()">
+                    <option value="newest" selected="@(Model.Sort == "newest")">Mới nhất</option>
+                    <option value="price_asc" selected="@(Model.Sort == "price_asc")">Giá tăng dần</option>
+                    <option value="price_desc" selected="@(Model.Sort == "price_desc")">Giá giảm dần</option>
+                    <option value="name" selected="@(Model.Sort == "name")">Tên A-Z</option>
+                </select>
+            </form>
+        </div>
+
+        @if (!string.IsNullOrWhiteSpace(Model.Query))
+        {
+            <div class="alert alert-light border mb-3 small">
+                Kết quả tìm kiếm: <strong>@Model.Query</strong>
+                <a asp-action="Products" class="ms-2">Xóa bộ lọc</a>
+            </div>
+        }
+
+        <div class="row g-4">
+            @foreach (var p in Model.Products)
+            {
+                <div class="col-6 col-md-4 col-lg-4">
+                    <div class="card product-card h-100 shadow-sm">
+                        <a asp-action="Product" asp-route-id="@p.MaProduct" class="text-decoration-none text-dark">
+                            <div class="card-img-wrap">
+                                <img src="/@p.ImageUrl" class="card-img-top" alt="@p.TenProduct" />
+                            </div>
+                        </a>
+                        <div class="card-body d-flex flex-column">
+                            <a asp-action="Product" asp-route-id="@p.MaProduct" class="text-decoration-none text-dark">
+                                <h6 class="card-title text-truncate">@p.TenProduct</h6>
+                            </a>
+                            @if (p.SoDanhGia > 0)
+                            {
+                                <partial name="_StarRating" model="(p.DiemTrungBinh, 12)" />
+                            }
+                            <div class="price mt-1">@p.Gia.ToString("N0")<span class="currency"> đ</span></div>
+                            <div class="d-flex justify-content-between align-items-center mt-2">
+                                <span class="badge stock-badge @(p.SoLuongTon > 0 ? "bg-success bg-opacity-10 text-success" : "bg-secondary bg-opacity-10 text-secondary")">
+                                    Còn @p.SoLuongTon
+                                </span>
+                                @if (isLoggedIn && p.SoLuongTon > 0)
+                                {
+                                    <form asp-action="AddToCart" method="post" class="d-inline">
+                                        <input type="hidden" name="id" value="@p.MaProduct" />
+                                        <button type="submit" class="btn btn-sm btn-primary btn-add-cart"><i class="bi bi-cart-plus"></i></button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (Model.Products.Count == 0)
+        {
+            <div class="text-center py-5 text-muted">
+                <i class="bi bi-search fs-1"></i>
+                <p class="mt-2">Không tìm thấy sản phẩm phù hợp.</p>
+            </div>
+        }
+
+        @if (Model.TotalPages > 1)
+        {
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center">
+                    <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                        <a class="page-link" asp-action="Products" asp-route-page="@(Model.Page - 1)" asp-route-q="@Model.Query" asp-route-categoryId="@Model.CategoryId" asp-route-sort="@Model.Sort">Trước</a>
+                    </li>
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        <li class="page-item @(i == Model.Page ? "active" : "")">
+                            <a class="page-link" asp-action="Products" asp-route-page="@i" asp-route-q="@Model.Query" asp-route-categoryId="@Model.CategoryId" asp-route-sort="@Model.Sort">@i</a>
+                        </li>
+                    }
+                    <li class="page-item @(Model.Page >= Model.TotalPages ? "disabled" : "")">
+                        <a class="page-link" asp-action="Products" asp-route-page="@(Model.Page + 1)" asp-route-q="@Model.Query" asp-route-categoryId="@Model.CategoryId" asp-route-sort="@Model.Sort">Sau</a>
+                    </li>
+                </ul>
+            </nav>
+        }
+    </div>
+</div>

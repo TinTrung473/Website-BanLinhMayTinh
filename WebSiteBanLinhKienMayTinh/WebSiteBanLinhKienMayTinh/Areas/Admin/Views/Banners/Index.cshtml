@@ -1,0 +1,30 @@
+@model List<Banner>
+
+<div class="mb-3"><a asp-action="Create" class="btn btn-sm btn-primary"><i class="bi bi-plus-lg me-1"></i>Thêm banner</a></div>
+
+<div class="card admin-table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>Ảnh</th><th>Tiêu đề</th><th>Link</th><th>Thứ tự</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var b in Model)
+            {
+                <tr>
+                    <td><img src="/@b.DuongDan" class="admin-thumb" style="width:80px;height:48px;object-fit:cover" alt="" /></td>
+                    <td><div class="fw-medium">@b.TieuDe</div><div class="small text-muted">@b.MoTa</div></td>
+                    <td class="small">@b.Link</td>
+                    <td>@b.ThuTu</td>
+                    <td class="text-nowrap">
+                        <a asp-action="Edit" asp-route-id="@b.MaBanner" class="btn btn-sm btn-outline-primary"><i class="bi bi-pencil"></i></a>
+                        <form asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Xóa banner?')">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@b.MaBanner" />
+                            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                        </form>
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+</div>

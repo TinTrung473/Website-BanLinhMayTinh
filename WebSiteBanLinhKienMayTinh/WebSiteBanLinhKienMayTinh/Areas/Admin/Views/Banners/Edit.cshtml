@@ -1,0 +1,21 @@
+@model AdminBannerFormViewModel
+
+<div class="card admin-table-card" style="max-width:560px">
+    <div class="card-body p-4">
+        @if (!string.IsNullOrEmpty(Model.DuongDan))
+        {
+            <img src="/@Model.DuongDan" class="mb-3 rounded" style="max-height:120px" alt="" />
+        }
+        <form asp-action="Edit" method="post" enctype="multipart/form-data">
+            <input type="hidden" asp-for="MaBanner" />
+            <input type="hidden" asp-for="DuongDan" />
+            <div class="mb-3"><label asp-for="ImageFile" class="form-label fw-medium">Đổi ảnh</label><input asp-for="ImageFile" class="form-control" type="file" accept="image/*" /></div>
+            <div class="mb-3"><label asp-for="TieuDe" class="form-label fw-medium"></label><input asp-for="TieuDe" class="form-control" /></div>
+            <div class="mb-3"><label asp-for="MoTa" class="form-label fw-medium"></label><textarea asp-for="MoTa" class="form-control" rows="2"></textarea></div>
+            <div class="mb-3"><label asp-for="Link" class="form-label fw-medium"></label><input asp-for="Link" class="form-control" /></div>
+            <div class="mb-4"><label asp-for="ThuTu" class="form-label fw-medium"></label><input asp-for="ThuTu" class="form-control" type="number" /></div>
+            <button type="submit" class="btn btn-primary">Cập nhật</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+        </form>
+    </div>
+</div>

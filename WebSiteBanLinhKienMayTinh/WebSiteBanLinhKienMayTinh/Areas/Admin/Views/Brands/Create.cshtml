@@ -1,0 +1,13 @@
+@model AdminBrandFormViewModel
+
+<div class="card admin-table-card" style="max-width:520px">
+    <div class="card-body p-4">
+        <form asp-action="Create" method="post">
+            <div class="mb-3"><label asp-for="TenBrand" class="form-label fw-medium"></label><input asp-for="TenBrand" class="form-control" /></div>
+            <div class="mb-3"><label asp-for="QuocGia" class="form-label fw-medium"></label><input asp-for="QuocGia" class="form-control" /></div>
+            <div class="mb-4"><label asp-for="Website" class="form-label fw-medium"></label><input asp-for="Website" class="form-control" /></div>
+            <button type="submit" class="btn btn-primary">Lưu</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Hủy</a>
+        </form>
+    </div>
+</div>
